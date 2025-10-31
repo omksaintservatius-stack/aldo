@@ -3,108 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pencarian - Aplikasi Keamanan</title>
+  <title>Sound Search - DJ Club</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+
+    @keyframes beat1 {
+      0%, 100% { height: 20px; }
+      50% { height: 80px; }
+    }
+
+    @keyframes beat2 {
+      0%, 100% { height: 30px; }
+      50% { height: 90px; }
+    }
+
+    @keyframes beat3 {
+      0%, 100% { height: 25px; }
+      50% { height: 85px; }
+    }
+
+    @keyframes beat4 {
+      0%, 100% { height: 35px; }
+      50% { height: 95px; }
+    }
+
+    @keyframes slide-in {
+      from { transform: translateX(-20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Arial', sans-serif;
+      background: #0a0e27;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .container {
-      background: white;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 600px;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 200, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
     }
+
+    .beats {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 20px;
+      z-index: 0;
+    }
+
+    .beat {
+      width: 8px;
+      background: linear-gradient(180deg, #00ffff, #00ff88);
+      border-radius: 4px;
+      opacity: 0.5;
+    }
+
+    .beat:nth-child(1) { animation: beat1 0.6s infinite; }
+    .beat:nth-child(2) { animation: beat2 0.6s infinite 0.1s; }
+    .beat:nth-child(3) { animation: beat3 0.6s infinite 0.2s; }
+    .beat:nth-child(4) { animation: beat4 0.6s infinite 0.3s; }
+    .beat:nth-child(5) { animation: beat1 0.6s infinite 0.4s; }
+    .beat:nth-child(6) { animation: beat2 0.6s infinite 0.5s; }
+
+    .container {
+      background: linear-gradient(135deg, #1a1f3a 0%, #16213e 100%);
+      padding: 40px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+      box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.3),
+        0 0 60px rgba(255, 0, 128, 0.15),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      animation: slide-in 0.5s ease-out;
+    }
+
     h1 {
       text-align: center;
-      margin-bottom: 30px;
-      color: #333;
-      font-size: 24px;
+      color: #00ffff;
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
+
+    .subtitle {
+      text-align: center;
+      color: #ff00ff;
+      font-size: 12px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
     .search-form {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 30px;
     }
+
     input[type="text"] {
       flex: 1;
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
+      padding: 14px 16px;
+      background: rgba(0, 255, 255, 0.05);
+      border: 2px solid #00ff88;
+      border-radius: 8px;
       font-size: 14px;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      font-family: 'Courier New', monospace;
     }
+
+    input[type="text"]::placeholder {
+      color: rgba(0, 255, 136, 0.5);
+    }
+
     input[type="text"]:focus {
       outline: none;
-      border-color: #667eea;
+      background: rgba(0, 255, 255, 0.1);
+      border-color: #00ffff;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
     }
+
     button {
-      padding: 12px 24px;
-      background: #667eea;
-      color: white;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #00ffff, #00ff88);
+      color: #0a0e27;
       border: none;
-      border-radius: 4px;
-      font-size: 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
+
     button:hover {
-      background: #5568d3;
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
     }
+
+    button:active {
+      transform: translateY(0);
+    }
+
     .result {
-      background: #f9f9f9;
-      padding: 20px;
-      border-radius: 4px;
+      background: rgba(0, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 8px;
       margin-bottom: 20px;
       min-height: 60px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
     }
+
     .result strong {
       display: block;
-      margin-bottom: 10px;
-      color: #333;
+      margin-bottom: 12px;
+      color: #00ffff;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
+
+    .result-content {
+      color: #00ff88;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00ffff, transparent);
+      margin: 25px 0;
+    }
+
     .links {
       text-align: center;
       margin-top: 20px;
     }
+
     .links a {
-      color: #667eea;
+      color: #00ffff;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 12px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
     }
+
     .links a:hover {
-      text-decoration: underline;
+      color: #ff00ff;
+      text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+    }
+
+    .info {
+      background: rgba(0, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #00ff88;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      font-family: 'Courier New', monospace;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .search-form {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="beats">
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+    <div class="beat"></div>
+  </div>
+
   <div class="container">
-    <h1>Pencarian</h1>
+    <h1>🎵 SOUND SEARCH</h1>
+    <div class="subtitle">Find Your Next Track</div>
 
     <form class="search-form" method="GET" action="/search">
-      <input type="text" name="q" placeholder="Masukkan kata kunci pencarian..." value="<%= query %>">
-      <button type="submit">Cari</button>
+      <input type="text" name="q" placeholder="Search tracks, artists, genres..." value="<%= query %>">
+      <button type="submit">SEARCH</button>
     </form>
 
     <% if (query) { %>
       <div class="result">
-        <strong>Hasil pencarian untuk:</strong>
-        <div><%- query %></div>
+        <strong>Search Results:</strong>
+        <div class="result-content"><%- query %></div>
       </div>
     <% } %>
 
+    <div class="divider"></div>
+
     <div class="links">
-      <a href="/login">Kembali ke Login</a>
+      <a href="/login">← BACK TO LOGIN</a>
+    </div>
+
+    <div class="info">
+      Keep the beat alive
     </div>
   </div>
 </body>
